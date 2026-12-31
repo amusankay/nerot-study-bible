@@ -1,0 +1,51 @@
+# Publishes a release from files pushed to an upload/<version> branch, then deletes that branch.
+#
+# The branch holds:
+#   VERSION                          e.g. 1.5.0
+#   NOTES.md                         release notes
+#   SHA256SUMS.txt                   checksums of Nerot-Study-Bible-Setup.exe and Nerot-Study-Bible.apk
+#   Nerot-Study-Bible-Setup.7z.0nn   the Windows installer in 45 MB 7-Zip parts (also published as they are)
+#   Nerot-Study-Bible.apk.part-nn    the Android app in 45 MB pieces (joined with cat)
+#
+# Files are published under fixed names, so that
+#   https://github.com/amusankay/nerot-study-bible/releases/latest/download/<file>
+# always gives the newest version.
+name: Publish release
+
+on:
+  push:
+    branches: ['upload/**']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild the installer and the app
+        run: |
+          set -euo pipefail
+          mkdir out
+          7z x -oout Nerot-Study-Bible-Setup.7z.001 > /dev/null
+          cat Nerot-Study-Bible.apk.part-* > out/Nerot-Study-Bible.apk
+          cp Nerot-Study-Bible-Setup.7z.0* SHA256SUMS.txt out/
+          (cd out && sha256sum -c SHA256SUMS.txt)
+          ls -la out
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v="$(tr -d '[:space:]' < VERSION)"
+          gh release create "v$v" out/* \
+            --repo "$GITHUB_REPOSITORY" --target main \
+            --title "Nerot Study Bible $v" --notes-file NOTES.md --latest
+
+      - name: Delete the upload branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
