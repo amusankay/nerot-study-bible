@@ -122,7 +122,7 @@
 
 // Forms (prayer, story, serve, contact, updates): sent to /api/submit (a Cloudflare Pages Function)
 (function () {
-  const forms = document.querySelectorAll('form.nform');
+  const forms = document.querySelectorAll('form.nform[data-nform]');
   if (!forms.length) return;
   const opened = String(Date.now());
   forms.forEach((f) => {
