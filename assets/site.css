@@ -600,3 +600,24 @@ table.data tr:last-child td { border-bottom: 0; }
 .sp-drop-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px 14px; }
 .nform .sp-drop label { font-weight: 500; font-size: 13.5px; color: var(--ink-soft); margin-bottom: 5px; }
 @media (max-width: 560px) { .sp-drop-row { grid-template-columns: 1fr 1fr; } }
+/* worksheet sections fold open and closed */
+details.sp-sec { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fffdf8; }
+details.sp-sec > summary { list-style: none; cursor: pointer; padding: 14px 18px; border-radius: 14px; }
+details.sp-sec > summary::-webkit-details-marker { display: none; }
+details.sp-sec > summary:hover { background: #fbf5e8; }
+details.sp-sec > summary h2 { margin: 0; position: relative; padding-right: 30px; }
+details.sp-sec > summary h2::after { content: ''; position: absolute; right: 4px; top: 50%; width: 10px; height: 10px; border-right: 2.5px solid var(--gold-deep); border-bottom: 2.5px solid var(--gold-deep); transform: translateY(-70%) rotate(45deg); transition: transform .2s ease; }
+details.sp-sec[open] > summary h2::after { transform: translateY(-30%) rotate(-135deg); }
+.sp-t { display: flex; flex-direction: column; }
+.sp-t small { font: 400 14px/1.35 var(--sans); color: var(--muted); margin-top: 2px; }
+.sp-body { padding: 0 18px 18px; }
+details.sp-sec[open] > summary { border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0; margin-bottom: 14px; }
+@media (max-width: 760px) { details.sp-sec > summary { padding: 12px 12px; } .sp-body { padding: 0 12px 14px; } .sp-sec > summary h2 { font-size: 20px; } }
+@media print {
+  details.sp-sec { border: 0; background: none; margin-top: 18px; }
+  details.sp-sec > summary { padding: 0; border: 0 !important; margin-bottom: 6px !important; }
+  details.sp-sec > summary h2::after, .sp-t small { display: none; }
+  .sp-body { padding: 0; }
+}
+details.sp-sec > summary h2 { display: flex; gap: 14px; align-items: center; font: 600 22px/1.25 var(--serif); color: var(--ink); }
+@media (max-width: 760px) { details.sp-sec > summary h2 { font-size: 19px; gap: 10px; } }

@@ -178,7 +178,7 @@
     const label = segs.map(refText).join('; ');
     const primary = opts.bibles.find((id) => bibleMeta(id).lang === 'en') || 'KJV';
     const P = (b, c, v) => verse(mods[primary], b, c, v) || verse(mods.KJV, b, c, v);
-    let n = 0; const sec = (title, cls, body, note) => `<section class="sp-sec ${cls}"><h2><span class="sp-num">${++n}</span>${title}</h2>${note ? `<p class="sp-note">${note}</p>` : ''}${body}</section>`;
+    let n = 0; const sec = (title, cls, body, note, hint) => { n++; return `<details class="sp-sec ${cls}"${n === 1 ? ' open' : ''}><summary><h2><span class="sp-num">${n}</span><span class="sp-t">${title}${hint ? `<small>${hint}</small>` : ''}</span></h2></summary><div class="sp-body">${note ? `<p class="sp-note">${note}</p>` : ''}${body}</div></details>`; };
     const box = (id, lbl, rows, ph) => `<div class="sp-field"><label for="sp-${id}">${esc(lbl)}</label><textarea id="sp-${id}" data-k="${id}" rows="${rows || 3}" placeholder="${esc(ph || '')}"></textarea></div>`;
     const line = (id, lbl, ph) => `<div class="sp-field"><label for="sp-${id}">${esc(lbl)}</label><input type="text" id="sp-${id}" data-k="${id}" placeholder="${esc(ph || '')}"></div>`;
 
@@ -260,14 +260,14 @@
 
     const srcB = opts.bibles.map((id) => `${bibleMeta(id).abbr}: ${bibleMeta(id).copyright}`).join(' · ');
     const srcC = comms.map(({ meta }) => `${meta.name} (${meta.author || 'public domain'})`).join(' · ');
-    $('spSheet').innerHTML = `<header class="sp-head"><p class="kicker">Sermon preparation worksheet</p><h1>${esc(opts.title || label)}</h1><p class="sp-meta"><b>${esc(label)}</b>${opts.occasion ? ` · ${esc(opts.occasion)}` : ''}${opts.date ? ` · ${esc(opts.date)}` : ''}</p></header>
-      ${sec('Read the passage', 'sp-read', passage, 'Read it slowly, aloud if you can, and more than once. Note where the translations differ.')}
-      ${sec('Observe', 'sp-observe', observe, 'Before looking at commentaries, write down what you see in the text itself.')}
-      ${sec('Key words in Hebrew and Greek', 'sp-keywords', keyHtml, 'The important words in the passage, from the KJV’s Strong’s numbers. Click a word in the Nerot app for every place it is used.')}
-      ${sec('Let Scripture explain Scripture', 'sp-xrefs', xr.length ? xr.join('') : '<p class="sp-muted">No cross-references found.</p>', 'Cross-references from the Treasury of Scripture Knowledge, verse by verse.')}
-      ${sec('What the commentators say', 'sp-comms', commHtml, 'Read these after your own study, and weigh them against Scripture. Open a commentary to read it. Only the ones you open are printed or saved to Word.')}
-      ${sec('Your sermon outline', 'sp-outline', outline, 'Saved on this device as you type.')}
-      ${sec('Before you preach', 'sp-before', checklist)}
+    $('spSheet').innerHTML = `<header class="sp-head"><p class="kicker">Sermon preparation worksheet</p><h1>${esc(opts.title || label)}</h1>${(() => { const bits = [opts.title ? `<b>${esc(label)}</b>` : '', esc(opts.occasion), esc(opts.date)].filter(Boolean); return bits.length ? `<p class="sp-meta">${bits.join(' · ')}</p>` : ''; })()}</header>
+      ${sec('Read the passage', 'sp-read', passage, 'Read it slowly, aloud if you can, and more than once. Note where the translations differ.', `${esc(label)} in ${cols.map((id) => esc(bibleMeta(id).abbr)).join(', ')}`)}
+      ${sec('Observe', 'sp-observe', observe, 'Before looking at commentaries, write down what you see in the text itself.', 'Context, repeated words and questions to answer')}
+      ${sec('Key words in Hebrew and Greek', 'sp-keywords', keyHtml, 'The important words in the passage, from the KJV’s Strong’s numbers. Click a word in the Nerot app for every place it is used.', `${key.length} word${key.length === 1 ? '' : 's'}`)}
+      ${sec('Let Scripture explain Scripture', 'sp-xrefs', xr.length ? xr.join('') : '<p class="sp-muted">No cross-references found.</p>', 'Cross-references from the Treasury of Scripture Knowledge, verse by verse.', `${xr.length} verse${xr.length === 1 ? '' : 's'} with references`)}
+      ${sec('What the commentators say', 'sp-comms', commHtml, 'Read these after your own study, and weigh them against Scripture. Open a commentary to read it. Only the ones you open are printed or saved to Word.', comms.length ? comms.map(({ meta }) => esc(meta.name.replace(/ \(Complete\)$/, '').replace(/ Commentary( on the Old Testament)?$/, ''))).join(', ') : 'None chosen')}
+      ${sec('Your sermon outline', 'sp-outline', outline, 'Saved on this device as you type.', 'Big idea, points, illustrations and application')}
+      ${sec('Before you preach', 'sp-before', checklist, '', 'A short checklist')}
       <footer class="sp-foot"><p>Prepared with Nerot Study Bible · nerot.com.ng</p><p>${esc(srcB)}${srcC ? ` · Commentaries: ${esc(srcC)}` : ''} · Cross-references: Treasury of Scripture Knowledge (public domain) · Hebrew and Greek: Strong’s Concordance (public domain).</p></footer>`;
     restoreOutline();
   }
@@ -280,7 +280,7 @@
     for (const el of fields()) d[el.dataset.k] = el.type === 'checkbox' ? el.checked : el.value;
     try { localStorage.setItem(current.key, JSON.stringify(d)); } catch (e) { /* ignore */ }
   }
-  function grow(el) { if (el.tagName === 'TEXTAREA') { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; } }
+  function grow(el) { if (el.tagName === 'TEXTAREA' && el.offsetParent) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; } }
   function addPoint() {
     const wrap = $('spPoints'); const i = wrap.children.length + 1;
     if (i > 6) return;
@@ -296,6 +296,7 @@
     try { d = JSON.parse(localStorage.getItem(current.key) || '{}'); } catch (e) { /* ignore */ }
     for (let i = 4; i <= (d.points || 3); i++) addPoint();
     for (const el of fields()) { if (!(el.dataset.k in d)) continue; if (el.type === 'checkbox') el.checked = !!d[el.dataset.k]; else el.value = d[el.dataset.k]; }
+    if (Object.entries(d).some(([k, v]) => k !== 'points' && v)) { const o = $('spSheet').querySelector('.sp-outline'); if (o) o.open = true; }
     fields().forEach(grow);
   }
 
@@ -316,6 +317,8 @@
   function wordDoc() {
     const clone = $('spSheet').cloneNode(true);
     clone.querySelectorAll('.no-print, button, details.sp-c:not([open])').forEach((e) => e.remove());
+    clone.querySelectorAll('details.sp-sec').forEach((d) => { const s = d.querySelector(':scope > summary'); const div = document.createElement('section'); if (s) { div.append(...s.childNodes); s.remove(); } div.append(...d.childNodes); d.replaceWith(div); });
+    clone.querySelectorAll('.sp-t small').forEach((e) => e.remove());
     clone.querySelectorAll('details').forEach((d) => { const s = d.querySelector('summary'); const div = document.createElement('div'); if (s) { const h = document.createElement('h3'); h.innerHTML = s.innerHTML; s.remove(); div.appendChild(h); } div.append(...d.childNodes); d.replaceWith(div); });
     clone.querySelectorAll('textarea, input[type="text"]').forEach((el) => { const p = document.createElement('p'); const val = $('spSheet').querySelector(`[data-k="${el.dataset.k}"]`).value; p.className = 'ans'; p.innerHTML = val ? esc(val).replace(/\n/g, '<br>') : '&nbsp;<br>&nbsp;'; el.replaceWith(p); });
     clone.querySelectorAll('input[type="checkbox"]').forEach((el) => { el.replaceWith(document.createTextNode($('spSheet').querySelector(`[data-k="${el.dataset.k}"]`).checked ? '☑ ' : '☐ ')); });
@@ -341,12 +344,14 @@
     $('spRef').addEventListener('input', () => $('spRef').closest('.fld').classList.remove('bad'));
     $('spSheet').addEventListener('input', (e) => { if (e.target.dataset.k) { grow(e.target); saveOutline(); } });
     $('spSheet').addEventListener('change', (e) => { if (e.target.dataset.k) saveOutline(); });
+    $('spSheet').addEventListener('toggle', (e) => { if (e.target.open) e.target.querySelectorAll('textarea').forEach(grow); }, true);
     $('spSheet').addEventListener('click', (e) => { if (e.target.id === 'spAddPoint') { addPoint(); saveOutline(); } });
     document.querySelector('.sp-actions').addEventListener('click', async (e) => {
       const b = e.target.closest('[data-sp]'); if (!b || !current) return;
       const act = b.dataset.sp;
-      if (act === 'print') { $('spSheet').querySelectorAll('details.sp-x').forEach((d) => { d.open = true; }); fields().forEach(grow); window.print(); }
+      if (act === 'print') { $('spSheet').querySelectorAll('details.sp-sec, details.sp-x').forEach((d) => { d.open = true; }); fields().forEach(grow); window.print(); }
       else if (act === 'word') wordDoc();
+      else if (act === 'all') { const secs = [...$('spSheet').querySelectorAll('details.sp-sec')]; const open = !secs.every((d) => d.open); secs.forEach((d) => { d.open = open; }); b.textContent = open ? 'Close all sections' : 'Open all sections'; fields().forEach(grow); }
       else if (act === 'copy') {
         const t = outlineText();
         try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (err) { b.textContent = 'Copy failed'; }
