@@ -1,0 +1,96 @@
+[build]
+  publish = "."
+  command = ""
+
+[[redirects]]
+  from = "/app"
+  to = "/app/"
+  status = 301
+
+# addresses from the site plan, served by sections of the main pages
+[[redirects]]
+  from = "/discipleship"
+  to = "/growth#foundations"
+  status = 301
+
+[[redirects]]
+  from = "/christian-living"
+  to = "/growth#living"
+  status = 301
+
+[[redirects]]
+  from = "/bible-teachings"
+  to = "/bible-study#how-to-study"
+  status = 301
+
+[[redirects]]
+  from = "/sermon-resources"
+  to = "/bible-study#leaders"
+  status = 301
+
+[[redirects]]
+  from = "/resources"
+  to = "/bible-study"
+  status = 301
+
+[[redirects]]
+  from = "/our-impact"
+  to = "/impact"
+  status = 301
+
+[[redirects]]
+  from = "/devotional"
+  to = "/devotionals"
+  status = 301
+
+[[redirects]]
+  from = "/download"
+  to = "/#download"
+  status = 301
+
+[[redirects]]
+  from = "/download/windows"
+  to = "https://github.com/amusankay/nerot-study-bible/releases/latest/download/Nerot-Study-Bible-Setup.exe"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/download/windows-parts"
+  to = "/downloads/windows-parts"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/download/android"
+  to = "https://github.com/amusankay/nerot-study-bible/releases/latest/download/Nerot-Study-Bible.apk"
+  status = 302
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/app/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/app/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+    Content-Type = "application/octet-stream"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

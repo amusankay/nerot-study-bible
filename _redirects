@@ -1,0 +1,14 @@
+# addresses from the site plan, served by sections of the main pages
+/discipleship /growth#foundations 301
+/christian-living /growth#living 301
+/bible-teachings /bible-study#how-to-study 301
+/sermon-resources /bible-study#leaders 301
+/resources /bible-study 301
+/our-impact /impact 301
+/devotional /devotionals 301
+/download /#download 301
+
+# downloads (GitHub Releases: always the newest version)
+/download/windows https://github.com/amusankay/nerot-study-bible/releases/latest/download/Nerot-Study-Bible-Setup.exe 302
+/download/windows-parts /downloads/windows-parts 302
+/download/android https://github.com/amusankay/nerot-study-bible/releases/latest/download/Nerot-Study-Bible.apk 302
