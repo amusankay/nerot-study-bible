@@ -128,16 +128,12 @@
 
 <section id="request">
   <div class="wrap">
-    <div class="row">
+    <div class="form-row">
       <div class="reveal">
         <p class="kicker">Prayer requests</p>
         <h2>We would be glad to pray with you</h2>
-        <p class="intro">“Bear ye one another's burdens, and so fulfil the law of Christ” (<a class="ref" href="/app/#ref=Galatians%206%3A2">Galatians 6:2</a>). Send us your prayer request by email, and we will pray for you.</p>
-        <div class="cta" style="margin-top:26px"><a class="btn btn-dark" href="mailto:info@nerot.com.ng?subject=Prayer%20request">Send a prayer request</a></div>
-        <p class="small-note">Or write to <a href="mailto:info@nerot.com.ng?subject=Prayer%20request">info@nerot.com.ng</a> with “Prayer request” in the subject.</p>
-      </div>
-      <div class="reveal">
-        <div class="list-card">
+        <p class="intro">“Bear ye one another's burdens, and so fulfil the law of Christ” (<a class="ref" href="/app/#ref=Galatians%206%3A2">Galatians 6:2</a>). Send us your prayer request below, and we will pray for you.</p>
+        <div class="list-card" style="margin-top:22px">
           <p class="label">How we handle your request</p>
           <ul class="ticks">
             <li>Your request is kept private and read only by those who pray.</li>
@@ -146,7 +142,20 @@
             <li>If you are in danger or crisis, please contact local emergency services or someone you trust nearby straight away.</li>
           </ul>
         </div>
+        <p class="small-note">You can also email <a href="mailto:info@nerot.com.ng?subject=Prayer%20request">info@nerot.com.ng</a> with “Prayer request” in the subject.</p>
       </div>
+      <div class="form-card reveal"><form class="nform" data-nform="prayer" method="post" action="/api/submit" novalidate>
+  <input type="hidden" name="form" value="prayer"><input type="hidden" name="t" value="">
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="fields"><div class="fld half"><label for="f-prayer-name">Your first name <span class="opt">(optional)</span></label><input type="text" id="f-prayer-name" name="name" maxlength="80" autocomplete="given-name"></div>
+<div class="fld half"><label for="f-prayer-email">Email, if you would like a reply <span class="opt">(optional)</span></label><input type="email" id="f-prayer-email" name="email" maxlength="120" autocomplete="email"></div>
+<div class="fld"><label for="f-prayer-request">Your prayer request <span class="req" aria-hidden="true">*</span></label><textarea id="f-prayer-request" name="request" required maxlength="3000" placeholder="Share as much or as little as you wish." rows="6"></textarea></div>
+<fieldset class="fld choices" data-required="1"><legend>Who may read it? <span class="req" aria-hidden="true">*</span></legend><label class="choice"><input type="radio" name="share" value="private" checked required><span><b>Only the person who receives it</b><small>Kept between you and us.</small></span></label><label class="choice"><input type="radio" name="share" value="team" required><span><b>Our prayer team</b><small>Volunteers who pray each week see your first name and request, never your email.</small></span></label></fieldset></div>
+  <label class="agree"><input type="checkbox" name="agree" value="yes" required> <span>I agree that Nerot may keep my request to pray for me. Prayer requests are deleted after six months. See our <a href="/privacy#forms">privacy policy</a>.</span></label>
+  <div class="nform-foot"><button class="btn btn-dark" type="submit">Send my prayer request</button><p class="nform-msg" role="status" aria-live="polite"></p></div>
+  <div class="nform-done" hidden><h3>Thank you. We will pray for you.</h3><p>“The LORD is nigh unto all them that call upon him” (Psalm 145:18). If you gave your email, we may write back to you.</p></div>
+  <noscript><p class="small-note">This form needs JavaScript. You can also email <a href="mailto:info@nerot.com.ng">info@nerot.com.ng</a>.</p></noscript>
+</form></div>
     </div>
   </div>
 </section>
@@ -156,7 +165,7 @@
     <p class="kicker">Testimonies</p>
     <h2>Has God answered your prayer?</h2>
     <p class="intro">“O give thanks unto the LORD; call upon his name: make known his deeds among the people” (<a class="ref" href="/app/#ref=Psalm%20105%3A1">Psalm 105:1</a>). Tell us what God has done. With your permission, your testimony could encourage others to keep praying.</p>
-    <div class="cta center-cta" style="margin-top:26px"><a class="btn btn-dark" href="mailto:info@nerot.com.ng?subject=My%20story">Share a testimony</a></div>
+    <div class="cta center-cta" style="margin-top:26px"><a class="btn btn-dark" href="/community#stories">Share a testimony</a></div>
   </div>
 </section>
 </main>
@@ -169,10 +178,11 @@
         <p class="foot-tag">Know the Word. Live the Word. Share the Word.</p>
         <p style="margin:0 0 10px;max-width:22em">Free Bible study, devotionals and discipleship for everyone, in English, Yorùbá, Hausa and Igbo.</p>
         <p class="foot-owner">Nerot Study Bible is run by Amusan Kayode.</p>
+        
       </div>
       <div><h4>Study</h4><a href="/bible-study">Study the Bible</a><a href="/app/">Read online</a><a href="/devotionals">Devotional 2027</a><a href="/bible-study#leaders">For pastors &amp; leaders</a><a href="/#download">Get the app</a></div>
       <div><h4>Grow</h4><a href="/growth">Spiritual growth</a><a href="/growth#foundations">New believers</a><a href="/growth#living">Christian living</a><a href="/prayer">Prayer</a><a href="/downloads/Nerot-Daily-Devotional-2027.pdf">Devotional book (PDF)</a></div>
-      <div><h4>Connect</h4><a href="/community">Community</a><a href="/impact">Our impact</a><a href="/community#stories">Share your story</a><a href="/prayer#request">Prayer requests</a><a href="/contact">Contact us</a></div>
+      <div><h4>Connect</h4><a href="/community">Community</a><a href="/impact">Our impact</a><a href="/community#join">Join us online</a><a href="/community#serve">Serve with Nerot</a><a href="/community#stories">Share your story</a><a href="/prayer#request">Prayer requests</a><a href="/contact">Contact us</a></div>
       <div><h4>About</h4><a href="/about">About Nerot</a><a href="/about#name">What “Nerot” means</a><a href="/#faq">FAQ</a><a href="/privacy">Privacy policy</a></div>
     </div>
     <div class="legal">

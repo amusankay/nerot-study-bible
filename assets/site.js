@@ -119,3 +119,55 @@
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openTarget); else openTarget();
 })();
+
+// Forms (prayer, story, serve, contact, updates): sent to /api/submit (a Cloudflare Pages Function)
+(function () {
+  const forms = document.querySelectorAll('form.nform');
+  if (!forms.length) return;
+  const opened = String(Date.now());
+  forms.forEach((f) => {
+    f.querySelector('input[name="t"]').value = opened;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = f.querySelector('.nform-msg');
+      const btn = f.querySelector('button[type="submit"]');
+      f.querySelectorAll('.bad').forEach((x) => x.classList.remove('bad'));
+      // check required fields here first, so people see what is missing straight away
+      const bad = [];
+      f.querySelectorAll('input[required]:not([type="radio"]):not([type="checkbox"]), textarea[required], select[required]').forEach((el) => { if (!el.value.trim()) bad.push(el.closest('.fld')); });
+      f.querySelectorAll('input[type="email"]').forEach((el) => { if (el.value.trim() && !el.checkValidity()) bad.push(el.closest('.fld')); });
+      f.querySelectorAll('fieldset[data-required]').forEach((fs) => { if (!fs.querySelector('input:checked')) bad.push(fs); });
+      const agree = f.querySelector('input[name="agree"]');
+      if (!agree.checked) bad.push(agree.closest('.agree'));
+      if (f.dataset.nform === 'updates' && !f.elements.email.value.trim() && !f.elements.phone.value.trim()) bad.push(f.elements.email.closest('.fld'), f.elements.phone.closest('.fld'));
+      if (bad.length) {
+        bad.forEach((x) => x && x.classList.add('bad'));
+        msg.textContent = agree.checked ? 'Please fill in the highlighted fields.' : 'Please fill in the highlighted fields and tick the box to agree.';
+        msg.className = 'nform-msg err';
+        const first = bad.find(Boolean); if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      btn.disabled = true; msg.className = 'nform-msg'; msg.textContent = 'Sending…';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { accept: 'application/json' } });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.ok) {
+          (d.fields || []).forEach((n) => { const el = f.elements[n]; const box = el && (el.closest ? el.closest('.fld') : el[0] && el[0].closest('.fld')); if (box) box.classList.add('bad'); });
+          throw new Error(d.error || 'Something went wrong. Please try again.');
+        }
+        f.querySelector('.fields').hidden = true; f.querySelector('.agree').hidden = true; f.querySelector('.nform-foot').hidden = true;
+        const done = f.querySelector('.nform-done'); done.hidden = false;
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        msg.textContent = (err && err.message && !/fetch|network/i.test(err.message)) ? err.message : 'We could not send this. Please check your connection and try again.';
+        msg.className = 'nform-msg err';
+      } finally { btn.disabled = false; }
+    });
+    f.addEventListener('input', (e) => { const box = e.target.closest('.bad'); if (box) box.classList.remove('bad'); });
+  });
+  // contact page: the topic cards choose the topic in the message form
+  document.querySelectorAll('a[data-topic]').forEach((a) => a.addEventListener('click', () => {
+    const sel = document.querySelector('form[data-nform="contact"] select[name="topic"]');
+    if (sel) sel.value = a.dataset.topic;
+  }));
+})();

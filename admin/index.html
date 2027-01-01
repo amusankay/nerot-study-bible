@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messages — Nerot admin</title>
+<meta name="description" content="Private page for reading messages sent through the Nerot website.">
+<link rel="canonical" href="https://nerot.com.ng/admin/">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d1a30">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nerot Study Bible">
+<meta property="og:title" content="Messages — Nerot admin">
+<meta property="og:description" content="Private page for reading messages sent through the Nerot website.">
+<meta property="og:url" content="https://nerot.com.ng/admin/">
+<meta property="og:image" content="https://nerot.com.ng/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css?v=1.5.0">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Nerot Study Bible home"><img src="/assets/img/icon-192.png" alt="" width="34" height="34"><b>Nerot</b><span>Study Bible</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/" data-nav="home">Home</a>
+      <a href="/bible-study" data-nav="study">Study the Bible</a>
+      <a href="/growth" data-nav="growth">Spiritual Growth</a>
+      <a href="/community" data-nav="community">Community</a>
+      <a href="/impact" data-nav="impact">Our Impact</a>
+      <a href="/about" data-nav="about">About Nerot</a>
+      <a class="nav-cta" href="/#download">Get the App</a>
+    </nav>
+    <a class="btn btn-gold btn-sm head-cta" href="/#download">Get the App</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-hero"><div class="wrap"><h1>Messages</h1><p class="page-lede" id="admWho">Private: only for the people who run Nerot.</p></div></div>
+<section class="admin">
+  <div class="wrap">
+    <div class="adm-bar">
+      <div class="adm-tabs" id="admTabs" role="tablist">
+        <button data-form="" class="on">All</button><button data-form="prayer">Prayer</button><button data-form="story">Stories</button><button data-form="serve">Volunteers</button><button data-form="contact">Messages</button><button data-form="updates">Updates list</button>
+      </div>
+      <div class="adm-tools">
+        <select id="admStatus" aria-label="Show"><option value="new">New</option><option value="done">Done</option><option value="archived">Archived</option><option value="">Everything</option></select>
+        <a class="btn btn-line" id="admCsv" href="/api/admin/submissions?format=csv">Download CSV</a>
+      </div>
+    </div>
+    <p class="adm-msg" id="admMsg">Loading…</p>
+    <div id="admList" class="adm-list"></div>
+  </div>
+</section>
+<script src="/assets/admin.js" defer></script>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="34" height="34"><b>Nerot</b><span>Study Bible</span></a>
+        <p class="foot-tag">Know the Word. Live the Word. Share the Word.</p>
+        <p style="margin:0 0 10px;max-width:22em">Free Bible study, devotionals and discipleship for everyone, in English, Yorùbá, Hausa and Igbo.</p>
+        <p class="foot-owner">Nerot Study Bible is run by Amusan Kayode.</p>
+        
+      </div>
+      <div><h4>Study</h4><a href="/bible-study">Study the Bible</a><a href="/app/">Read online</a><a href="/devotionals">Devotional 2027</a><a href="/bible-study#leaders">For pastors &amp; leaders</a><a href="/#download">Get the app</a></div>
+      <div><h4>Grow</h4><a href="/growth">Spiritual growth</a><a href="/growth#foundations">New believers</a><a href="/growth#living">Christian living</a><a href="/prayer">Prayer</a><a href="/downloads/Nerot-Daily-Devotional-2027.pdf">Devotional book (PDF)</a></div>
+      <div><h4>Connect</h4><a href="/community">Community</a><a href="/impact">Our impact</a><a href="/community#join">Join us online</a><a href="/community#serve">Serve with Nerot</a><a href="/community#stories">Share your story</a><a href="/prayer#request">Prayer requests</a><a href="/contact">Contact us</a></div>
+      <div><h4>About</h4><a href="/about">About Nerot</a><a href="/about#name">What “Nerot” means</a><a href="/#faq">FAQ</a><a href="/privacy">Privacy policy</a></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> Nerot Study Bible · nerot.com.ng</span>
+      <span>Scripture quotations are from the King James Version. Bible texts in the app are in the public domain, except the Yorùbá, Hausa and Igbo Contemporary Bibles, © Biblica, Inc., used under CC BY-SA 4.0 (original work available for free at www.biblica.com and open.bible).</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=1.5.0" defer></script>
+</body>
+</html>

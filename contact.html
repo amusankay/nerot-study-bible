@@ -45,21 +45,32 @@
   <div class="wrap">
     <p class="kicker">Contact</p>
     <h1>We would love to hear from you</h1>
-    <p class="page-lede">Write to us at <a class="light-link" href="mailto:info@nerot.com.ng">info@nerot.com.ng</a>, or choose a topic below to start your email.</p>
+    <p class="page-lede">Send us a message below, or write to <a class="light-link" href="mailto:info@nerot.com.ng">info@nerot.com.ng</a>.</p>
   </div>
 </div>
 
 <section>
   <div class="wrap">
     <div class="contact-grid">
-      <a class="contact-card reveal" href="mailto:info@nerot.com.ng?subject=Question%20or%20feedback"><b>Questions and feedback</b><span>Help with the app, ideas, or something that is not working.</span></a>
-      <a class="contact-card reveal" href="mailto:info@nerot.com.ng?subject=Prayer%20request"><b>Prayer requests</b><span>Kept private, and read only by those who pray.</span></a>
-      <a class="contact-card reveal" href="mailto:info@nerot.com.ng?subject=My%20story"><b>Share your story</b><span>How God has used his Word in your life.</span></a>
-      <a class="contact-card reveal" href="mailto:info@nerot.com.ng?subject=Church%20and%20ministry%20resources"><b>Churches and leaders</b><span>Using Nerot in your ministry, or resources you need.</span></a>
-      <a class="contact-card reveal" href="mailto:info@nerot.com.ng?subject=Partnership"><b>Partnerships</b><span>Ministries and organisations who share our vision.</span></a>
-      <a class="contact-card reveal" href="mailto:info@nerot.com.ng?subject=Keep%20me%20updated"><b>Keep me updated</b><span>Hear when new programmes and resources begin.</span></a>
+      <a class="contact-card reveal" href="#message" data-topic="feedback"><b>Questions and feedback</b><span>Help with the app, ideas, or something that is not working.</span></a>
+      <a class="contact-card reveal" href="/prayer#request"><b>Prayer requests</b><span>Kept private, and read only by those who pray.</span></a>
+      <a class="contact-card reveal" href="/community#stories"><b>Share your story</b><span>How God has used his Word in your life.</span></a>
+      <a class="contact-card reveal" href="#message" data-topic="leaders"><b>Churches and leaders</b><span>Using Nerot in your ministry, or resources you need.</span></a>
+      <a class="contact-card reveal" href="#message" data-topic="partner"><b>Partnerships</b><span>Ministries and organisations who share our vision.</span></a>
+      <a class="contact-card reveal" href="/community#serve"><b>Serve with Nerot</b><span>Prayer team, language reviewers, writers, testers and ambassadors.</span></a>
     </div>
-    <p class="center small-note" style="margin-top:30px">When you email us, we use your message and address only to reply. See our <a href="/privacy">privacy policy</a>.</p>
+    <div class="form-card narrow reveal" id="message" style="margin-top:36px"><h2 style="margin-top:0">Send a message</h2><form class="nform" data-nform="contact" method="post" action="/api/submit" novalidate>
+  <input type="hidden" name="form" value="contact"><input type="hidden" name="t" value="">
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="fields"><div class="fld half"><label for="f-contact-name">Your name <span class="opt">(optional)</span></label><input type="text" id="f-contact-name" name="name" maxlength="80" autocomplete="name"></div>
+<div class="fld half"><label for="f-contact-email">Email <span class="req" aria-hidden="true">*</span></label><input type="email" id="f-contact-email" name="email" required maxlength="120" autocomplete="email"></div>
+<div class="fld"><label for="f-contact-topic">Topic <span class="req" aria-hidden="true">*</span></label><select id="f-contact-topic" name="topic" required><option value="feedback">Question or feedback about the app</option><option value="leaders">Church or ministry resources</option><option value="partner">Partnership</option><option value="other">Something else</option></select></div>
+<div class="fld"><label for="f-contact-message">Message <span class="req" aria-hidden="true">*</span></label><textarea id="f-contact-message" name="message" required maxlength="4000" rows="6"></textarea></div></div>
+  <label class="agree"><input type="checkbox" name="agree" value="yes" required> <span>I agree that Nerot may keep my message and email address to reply to me. See our <a href="/privacy#forms">privacy policy</a>.</span></label>
+  <div class="nform-foot"><button class="btn btn-dark" type="submit">Send message</button><p class="nform-msg" role="status" aria-live="polite"></p></div>
+  <div class="nform-done" hidden><h3>Thank you. Your message has been sent.</h3><p>We will reply to the email address you gave, usually within a few days.</p></div>
+  <noscript><p class="small-note">This form needs JavaScript. You can also email <a href="mailto:info@nerot.com.ng">info@nerot.com.ng</a>.</p></noscript>
+</form></div>
   </div>
 </section>
 </main>
@@ -72,10 +83,11 @@
         <p class="foot-tag">Know the Word. Live the Word. Share the Word.</p>
         <p style="margin:0 0 10px;max-width:22em">Free Bible study, devotionals and discipleship for everyone, in English, Yorùbá, Hausa and Igbo.</p>
         <p class="foot-owner">Nerot Study Bible is run by Amusan Kayode.</p>
+        
       </div>
       <div><h4>Study</h4><a href="/bible-study">Study the Bible</a><a href="/app/">Read online</a><a href="/devotionals">Devotional 2027</a><a href="/bible-study#leaders">For pastors &amp; leaders</a><a href="/#download">Get the app</a></div>
       <div><h4>Grow</h4><a href="/growth">Spiritual growth</a><a href="/growth#foundations">New believers</a><a href="/growth#living">Christian living</a><a href="/prayer">Prayer</a><a href="/downloads/Nerot-Daily-Devotional-2027.pdf">Devotional book (PDF)</a></div>
-      <div><h4>Connect</h4><a href="/community">Community</a><a href="/impact">Our impact</a><a href="/community#stories">Share your story</a><a href="/prayer#request">Prayer requests</a><a href="/contact">Contact us</a></div>
+      <div><h4>Connect</h4><a href="/community">Community</a><a href="/impact">Our impact</a><a href="/community#join">Join us online</a><a href="/community#serve">Serve with Nerot</a><a href="/community#stories">Share your story</a><a href="/prayer#request">Prayer requests</a><a href="/contact">Contact us</a></div>
       <div><h4>About</h4><a href="/about">About Nerot</a><a href="/about#name">What “Nerot” means</a><a href="/#faq">FAQ</a><a href="/privacy">Privacy policy</a></div>
     </div>
     <div class="legal">
