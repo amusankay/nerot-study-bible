@@ -443,7 +443,7 @@ table.data tr:last-child td { border-bottom: 0; }
 .roles li { margin-bottom: 8px; }
 
 /* ---------------------------------------------------------------- community links */
-.social-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
+.social-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
 .social-card { display: flex; flex-direction: column; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
 .social-card p { margin: 0; color: var(--ink-soft); font-size: 15px; flex: 1; }
 .social-card .label { margin: 0; flex: none; }
@@ -454,6 +454,7 @@ table.data tr:last-child td { border-bottom: 0; }
 .social-card.wa .social-ico { background: #1f9d55; }
 .social-card.ig .social-ico { background: linear-gradient(45deg, #f09433, #dc2743 50%, #bc1888); }
 .social-card.fb .social-ico { background: #1877f2; }
+.social-card.yt .social-ico { background: #e62117; }
 .social-card .btn, .social-card .status { align-self: flex-start; }
 .foot-socials { display: flex; gap: 10px; margin-top: 14px; }
 .foot-social { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #e9ecf4; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); }
