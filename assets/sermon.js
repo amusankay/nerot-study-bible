@@ -97,14 +97,20 @@
   const eachVerse = (segs, fn) => segs.forEach((s) => { for (let v = s.v1; v <= s.v2; v++) fn(s.book, s.chapter, v, s); });
 
   // ------------------------------------------------------------ form setup
-  function chips(el, items, chosen, name, max) {
-    el.innerHTML = items.map((m) => `<label class="choice sp-chip"><input type="checkbox" name="${name}" value="${esc(m.id)}"${chosen.includes(m.id) ? ' checked' : ''}><span><b>${esc(m.label)}</b><small>${esc(m.sub)}</small></span></label>`).join('');
-    el.addEventListener('change', (e) => {
-      const on = el.querySelectorAll('input:checked');
-      if (on.length > max) { e.target.checked = false; msg(`You can choose up to ${max}.`, true); } else msg('');
-    });
+  // drop-down boxes: "Translation 1..4", "Commentary 1..3"; the first is required, the rest may be "None"
+  function drops(el, items, picked, label, count, groupBy) {
+    const opts = (sel) => {
+      let h = ''; let grp = null;
+      for (const m of items) {
+        const g = groupBy ? groupBy(m) : null;
+        if (g !== grp) { if (grp !== null) h += '</optgroup>'; if (g) h += `<optgroup label="${esc(g)}">`; grp = g; }
+        h += `<option value="${esc(m.id)}"${m.id === sel ? ' selected' : ''}>${esc(m.text)}</option>`;
+      }
+      return h + (grp ? '</optgroup>' : '');
+    };
+    el.innerHTML = Array.from({ length: count }, (x, i) => `<div class="sp-drop"><label for="${el.id}-${i}">${esc(label)} ${i + 1}${i ? ' <span class="opt">(optional)</span>' : ''}</label><select id="${el.id}-${i}">${i ? '<option value="">None</option>' : ''}${opts(picked[i] || '')}</select></div>`).join('');
   }
-  const chosen = (el) => [...el.querySelectorAll('input:checked')].map((i) => i.value);
+  const chosen = (el) => [...new Set([...el.querySelectorAll('select')].map((x) => x.value).filter(Boolean))];
   function msg(t, err) { const m = $('spMsg'); m.textContent = t; m.className = 'nform-msg' + (err ? ' err' : ''); }
   const LANG = { en: 'English', yo: 'Yorùbá', ha: 'Hausa', ig: 'Igbo' };
 
@@ -112,10 +118,12 @@
     await loadIndex();
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(FORM_KEY) || '{}'); } catch (e) { /* ignore */ }
-    const bibles = BIBLE_ORDER.map(bibleMeta).filter(Boolean).map((m) => ({ id: m.id, label: m.abbr, sub: `${LANG[m.lang] || m.lang} · ${m.name.replace(/\s*\(.*\)$/, '')}` }));
-    const comms = COMM_ORDER.map(commMeta).filter(Boolean).map((m) => ({ id: m.id, label: m.name.replace(/ \(Complete\)$/, ''), sub: (m.author || '').replace(/\s*\(.*\)$/, '') }));
-    chips($('spBibles'), bibles, saved.bibles || ['KJV', 'WEB', 'YOR1900'], 'bible', 4);
-    chips($('spComms'), comms, saved.comms || ['mhc', 'jfb'], 'comm', 3);
+    const LORDER = ['en', 'yo', 'ha', 'ig'];
+    const bibles = BIBLE_ORDER.map(bibleMeta).filter(Boolean).sort((a, b) => LORDER.indexOf(a.lang) - LORDER.indexOf(b.lang))
+      .map((m) => ({ id: m.id, lang: m.lang, text: `${m.abbr} · ${m.name.replace(/\s*\(.*\)$/, '')}` }));
+    const comms = COMM_ORDER.map(commMeta).filter(Boolean).map((m) => ({ id: m.id, text: `${m.name.replace(/ \(Complete\)$/, '')} (${(m.author || '').replace(/\s*\(.*\)$/, '')})` }));
+    drops($('spBibles'), bibles, saved.bibles || ['KJV', 'WEB', 'YOR1900'], 'Translation', 4, (m) => LANG[m.lang] || m.lang);
+    drops($('spComms'), comms, saved.comms || ['mhc', 'jfb'], 'Commentary', 3);
     for (const [id, k] of [['spTitle', 'title'], ['spRef', 'ref'], ['spOccasion', 'occasion'], ['spDate', 'date']]) if (saved[k]) $(id).value = saved[k];
     const h = new URLSearchParams(location.hash.slice(1));
     if (h.get('ref')) { $('spRef').value = h.get('ref'); $('spTitle').value = h.get('title') || ''; build(); }
