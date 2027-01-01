@@ -101,3 +101,21 @@
     })
     .catch(() => {});
 })();
+
+// Links to a collapsed FAQ answer (e.g. #faq-apk) open it and bring it into view
+(function () {
+  function openTarget() {
+    const id = location.hash.slice(1);
+    const el = id && /^[\w-]+$/.test(id) ? document.getElementById(id) : null;
+    if (!el || el.tagName !== 'DETAILS') return;
+    el.open = true;
+    el.classList.add('in'); // in case the reveal animation has not shown it yet
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+  }
+  window.addEventListener('hashchange', openTarget);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) setTimeout(openTarget, 0); // same link clicked twice
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openTarget); else openTarget();
+})();
