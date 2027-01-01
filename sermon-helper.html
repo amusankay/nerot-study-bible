@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI sermon preparation helper — Nerot Study Bible</title>
+<meta name="description" content="An AI helper for pastors and teachers: enter a passage and get background, a suggested outline, illustration ideas, cross-references and questions, grounded in the Bible text, to support your own study and prayer.">
+<link rel="canonical" href="https://nerot.com.ng/sermon-helper">
+<meta name="theme-color" content="#0d1a30">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nerot Study Bible">
+<meta property="og:title" content="AI sermon preparation helper — Nerot Study Bible">
+<meta property="og:description" content="An AI helper for pastors and teachers: enter a passage and get background, a suggested outline, illustration ideas, cross-references and questions, grounded in the Bible text, to support your own study and prayer.">
+<meta property="og:url" content="https://nerot.com.ng/sermon-helper">
+<meta property="og:image" content="https://nerot.com.ng/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/site.css?v=f53c76bb86">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Nerot Study Bible home"><img src="/assets/img/icon-192.png" alt="" width="34" height="34"><b>Nerot</b><span>Study Bible</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/" data-nav="home">Home</a>
+      <a href="/bible-study" data-nav="study" aria-current="page">Study the Bible</a>
+      <a href="/growth" data-nav="growth">Spiritual Growth</a>
+      <a href="/community" data-nav="community">Community</a>
+      <a href="/impact" data-nav="impact">Our Impact</a>
+      <a href="/about" data-nav="about">About Nerot</a>
+      <a class="nav-cta" href="/#download">Get the App</a>
+    </nav>
+    <a class="btn btn-gold btn-sm head-cta" href="/#download">Get the App</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<div class="page-hero no-print">
+  <div class="wrap">
+    <p class="kicker">For pastors, teachers &amp; leaders</p>
+    <h1>AI sermon preparation helper</h1>
+    <p class="page-lede">Enter a passage and a few notes about your hearers. The helper gives you the background, a suggested outline, illustration ideas, cross-references and questions, worked from the Bible text itself, to support your own study and prayer.</p>
+  </div>
+</div>
+
+<section class="sp-setup no-print" id="helper-form">
+  <div class="wrap">
+    <div class="ai-note reveal">
+      <b>A helper, not a replacement.</b> AI can be wrong, even when it sounds sure. Use these notes as a starting point, check every point against Scripture, and preach what God has shown you in your own study. For the text, word studies and classic commentaries, use the free <a href="/sermon-prep">sermon preparation worksheet</a>.
+    </div>
+    <form class="form-card nform sp-form" id="aiForm" autocomplete="off" novalidate>
+      <div class="fields">
+        <div class="fld half"><label for="aiPassage">Bible passage <span class="req" aria-hidden="true">*</span></label><input type="text" id="aiPassage" name="passage" maxlength="80" required placeholder="e.g. John 3:1-16 or Psalm 23"><small>One passage within one chapter, up to 30 verses.</small></div>
+        <div class="fld half"><label for="aiTitle">Sermon title <span class="opt">(optional)</span></label><input type="text" id="aiTitle" name="title" maxlength="140" placeholder="e.g. Born of the Spirit"></div>
+        <div class="fld half"><label for="aiOccasion">Occasion</label><select id="aiOccasion" name="occasion"><option value="sunday">Sunday service</option><option value="midweek">Midweek or prayer meeting</option><option value="study">Bible study group</option><option value="youth">Youth or students fellowship</option><option value="children">Children’s church or Sunday school</option><option value="outreach">Evangelistic outreach</option><option value="thanksgiving">Thanksgiving service</option><option value="wedding">Wedding</option><option value="funeral">Funeral or service of thanksgiving for a life</option><option value="other">Something else</option></select></div>
+        <div class="fld half"><label for="aiLang">Language for the notes</label><select id="aiLang" name="lang"><option value="en">English</option><option value="yo">Yorùbá (please have a fluent reader check it)</option><option value="ha">Hausa (please have a fluent reader check it)</option><option value="ig">Igbo (please have a fluent reader check it)</option></select></div>
+        <div class="fld"><label for="aiAudience">Who will be listening? <span class="opt">(optional)</span></label><input type="text" id="aiAudience" name="audience" maxlength="200" placeholder="e.g. a mixed congregation in Ibadan, many young families; new believers"></div>
+        <div class="fld"><label for="aiEmphasis">Anything you want to emphasise? <span class="opt">(optional)</span></label><textarea id="aiEmphasis" name="emphasis" rows="3" maxlength="400" placeholder="e.g. assurance of salvation; encouragement for people going through hardship"></textarea></div>
+        <fieldset class="fld choices compact" id="aiDetail"><legend>How much detail?</legend>
+          <label class="choice"><input type="radio" name="detail" value="outline" checked><span><b>Concise notes</b><small>About 800 words, in bullet points</small></span></label>
+          <label class="choice"><input type="radio" name="detail" value="full"><span><b>Fuller notes</b><small>About 1,800 words</small></span></label>
+        </fieldset>
+        <div class="fld half"><label for="aiCode">Access code <span class="opt">(only if we gave you one)</span></label><input type="text" id="aiCode" name="code" maxlength="100" autocomplete="off"></div>
+      </div>
+      <label class="agree"><input type="checkbox" name="agree" value="yes" required> <span>I understand that my passage and notes are sent to Anthropic’s Claude AI to prepare this, and that I should check the results against Scripture. See our <a href="/privacy#ai">privacy policy</a>.</span></label>
+      <div class="nform-foot"><button class="btn btn-dark" type="submit" id="aiGo">Prepare my notes</button><p class="nform-msg" id="aiMsg" role="status" aria-live="polite"></p></div>
+      <p class="small-note" id="aiLimit" style="margin:14px 0 0">To keep this free, each person can use it a few times a day.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sp-out" id="aiOut" hidden>
+  <div class="wrap">
+    <div class="sp-actions no-print">
+      <button class="btn btn-dark" type="button" data-ai="print">Print or save as PDF</button>
+      <button class="btn btn-line" type="button" data-ai="word">Download as Word</button>
+      <button class="btn btn-line" type="button" data-ai="copy">Copy</button>
+      <a class="btn btn-line" id="aiWorksheet" href="/sermon-prep">Open the worksheet for this passage</a>
+      <button class="btn btn-line" type="button" data-ai="new">Start another</button>
+    </div>
+    <article class="sp-sheet ai-sheet" id="aiSheet">
+      <header class="sp-head"><p class="kicker">AI sermon preparation notes</p><h1 id="aiH1"></h1><p class="sp-meta" id="aiMeta"></p></header>
+      <p class="ai-warn">Prepared with AI (Claude, by Anthropic) from the Bible text. AI can make mistakes: check every point against Scripture, and let these notes serve your own study and prayer.</p>
+      <div class="ai-progress" id="aiProgress"><span class="ai-dot"></span><span id="aiProgressText">Reading the passage and preparing your notes. This usually takes one to two minutes…</span></div>
+      <div class="ai-body" id="aiBody"></div>
+      <footer class="sp-foot"><p>Prepared with Nerot Study Bible · nerot.com.ng · AI: Claude by Anthropic</p></footer>
+    </article>
+  </div>
+</section>
+<script src="/assets/sermon-ai.js?v=dc31746350" defer></script>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="/"><img src="/assets/img/icon-192.png" alt="" width="34" height="34"><b>Nerot</b><span>Study Bible</span></a>
+        <p class="foot-tag">Know the Word. Live the Word. Share the Word.</p>
+        <p style="margin:0 0 10px;max-width:22em">Free Bible study, devotionals and discipleship for everyone, in English, Yorùbá, Hausa and Igbo.</p>
+        <p class="foot-owner">Nerot Study Bible is run by Amusan Kayode.</p>
+        
+      </div>
+      <div><h4>Study</h4><a href="/bible-study">Study the Bible</a><a href="/app/">Read online</a><a href="/devotionals">Devotional 2027</a><a href="/bible-study#leaders">For pastors &amp; leaders</a><a href="/sermon-prep">Sermon preparation</a><a href="/sermon-helper">AI sermon helper</a><a href="/#download">Get the app</a></div>
+      <div><h4>Grow</h4><a href="/growth">Spiritual growth</a><a href="/growth#foundations">New believers</a><a href="/growth#living">Christian living</a><a href="/prayer">Prayer</a><a href="/downloads/Nerot-Daily-Devotional-2027.pdf">Devotional book (PDF)</a></div>
+      <div><h4>Connect</h4><a href="/community">Community</a><a href="/impact">Our impact</a><a href="/community#join">Join us online</a><a href="/community#serve">Serve with Nerot</a><a href="/community#stories">Share your story</a><a href="/prayer#request">Prayer requests</a><a href="/contact">Contact us</a></div>
+      <div><h4>About</h4><a href="/about">About Nerot</a><a href="/about#name">What “Nerot” means</a><a href="/#faq">FAQ</a><a href="/privacy">Privacy policy</a></div>
+    </div>
+    <div class="legal">
+      <span>© <span id="yr">2026</span> Nerot Study Bible · nerot.com.ng</span>
+      <span>Scripture quotations are from the King James Version. Bible texts in the app are in the public domain, except the Yorùbá, Hausa and Igbo Contemporary Bibles, © Biblica, Inc., used under CC BY-SA 4.0 (original work available for free at www.biblica.com and open.bible).</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js?v=169b3edcfe" defer></script>
+</body>
+</html>
